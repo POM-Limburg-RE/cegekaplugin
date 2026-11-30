@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 80px;
+        }
+        #ip {
+            font-size: 32px;
+            font-weight: bold;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <h1>Publiek IP-adres</h1>
+    <div id="ip">Even ophalen...</div>
+
+    <script>
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', 'https://api.ipify.org?format=json', true);
+        xhr.onload = function() {
+            if (xhr.status === 200) {
+                document.getElementById('ip').innerText =
+                    JSON.parse(xhr.responseText).ip;
+            } else {
+                document.getElementById('ip').innerText =
+                    'Fout: ' + xhr.status;
+            }
+        };
+        xhr.onerror = function() {
+            document.getElementById('ip').innerText =
+                'Verbinding mislukt';
+        };
+        xhr.send();
+    </script>
+</body>
+</html>
