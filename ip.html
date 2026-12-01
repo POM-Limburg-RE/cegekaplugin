@@ -3,34 +3,20 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Schermdiagnose</title>
     <style>
         body {
-            margin: 15px;
+            margin: 0;
             background: transparent;
             color: white;
             font-family: Arial, sans-serif;
-            text-align: center;
-        }
-        #ip {
-            font-size: 36px;
-            font-weight: bold;
-            margin-bottom: 30px;
-            word-wrap: break-word;
-        }
-        #ua {
-            font-size: 22px;
+            font-size: 10px;
+            line-height: 1.1;
             word-wrap: break-word;
         }
     </style>
 </head>
 <body>
-
-    <h2>Publiek IP</h2>
-    <div id="ip">Ophalen...</div>
-
-    <h2>User-Agent</h2>
+    <div id="ip"></div>
     <div id="ua"></div>
 
     <script>
@@ -45,16 +31,15 @@
             document.getElementById('ip').textContent =
                 xhr.status === 200
                 ? xhr.responseText
-                : 'HTTP ' + xhr.status;
+                : 'IP: HTTP ' + xhr.status;
         };
 
         xhr.onerror = xhr.ontimeout = function() {
             document.getElementById('ip').textContent =
-                'IP niet bereikbaar';
+                'IP: ERROR';
         };
 
         xhr.send();
     </script>
-
 </body>
 </html>
