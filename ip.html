@@ -1,30 +1,60 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Schermdiagnose</title>
     <style>
         body {
+            margin: 15px;
             background: transparent;
             color: white;
             font-family: Arial, sans-serif;
-            font-size: 8px;
-            font-weight: bold;
             text-align: center;
+        }
+        #ip {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            word-wrap: break-word;
+        }
+        #ua {
+            font-size: 22px;
+            word-wrap: break-word;
         }
     </style>
 </head>
 <body>
-    <div id="ip"></div>
+
+    <h2>Publiek IP</h2>
+    <div id="ip">Ophalen...</div>
+
+    <h2>User-Agent</h2>
+    <div id="ua"></div>
+
     <script>
+        document.getElementById('ua').textContent =
+            navigator.userAgent;
+
         var xhr = new XMLHttpRequest();
         xhr.open('GET', 'https://api.ipify.org', true);
+        xhr.timeout = 10000;
+
         xhr.onload = function() {
-            if (xhr.status === 200) {
-                document.getElementById('ip').textContent =
-                    xhr.responseText;
-            }
+            document.getElementById('ip').textContent =
+                xhr.status === 200
+                ? xhr.responseText
+                : 'HTTP ' + xhr.status;
         };
+
+        xhr.onerror = xhr.ontimeout = function() {
+            document.getElementById('ip').textContent =
+                'IP niet bereikbaar';
+        };
+
         xhr.send();
     </script>
+
 </body>
 </html>
